@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-app-bg: #F7F6F3;
+  --color-surface: #FFFFFF;
+  --color-sidebar: #292638;
+  --color-brand: #862C43;
+  --color-brand-hover: #702337;
+  --color-accent: #B88B45;
+  --color-gold: #D1A65A;
+  --color-ink: #252333;
+  --color-muted: #777481;
+  --color-line: #E8E5E0;
+  --color-success: #27845B;
+  --color-warning: #D49A36;
+  --color-danger: #C94C4C;
+
+  --font-sans: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-gujarati: 'Noto Sans Gujarati', 'Noto Serif Gujarati', system-ui, sans-serif;
+  --font-gujarati-serif: 'Noto Serif Gujarati', 'Noto Sans Gujarati', Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: var(--font-sans);
+    color: #252333;
+    background-color: #F7F6F3;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: #F7F6F3;
+    color: #252333;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+.font-gujarati {
+  font-family: var(--font-gujarati);
+}
+
+.font-gujarati-serif {
+  font-family: var(--font-gujarati-serif);
+}
+
+/* Subtle workspace grid pattern */
+.canvas-checker {
+  background-color: #efede8;
+  background-image:
+    radial-gradient(#d8d4cc 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Custom thin scrollbar for studio panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5d1ca;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b9b4ab;
+}

@@ -1,0 +1,10 @@
+ALTER TABLE fonts ALTER COLUMN storage_key DROP NOT NULL;
+ALTER TABLE fonts ADD COLUMN IF NOT EXISTS legacy_id TEXT;
+ALTER TABLE fonts ADD COLUMN IF NOT EXISTS font_metadata JSONB NOT NULL DEFAULT '{}'::jsonb;
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_fonts_legacy_id ON fonts (legacy_id);
+
+CREATE TABLE IF NOT EXISTS font_data_migrations (
+    migration_key TEXT PRIMARY KEY,
+    completed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

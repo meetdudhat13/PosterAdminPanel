@@ -1,0 +1,120 @@
+# Backend Structure
+
+The backend is TypeScript and stays under `src/backend` to match this repository's current Vite/tsx setup.
+
+```text
+src/backend/
+  app.ts
+  server.ts
+  config/
+    env.ts
+    cors.config.ts
+    logger.config.ts
+  constants/
+    api.constants.ts
+  common/
+    errors/
+    middleware/
+    utils/
+  modules/
+    studio/
+      domain/
+      application/
+      infrastructure/
+      presentation/
+      studio.module.ts
+    template/
+      domain/
+      application/
+      infrastructure/
+      presentation/
+      template.module.ts
+    content/
+      dto/
+      service/
+      repository/
+        ContentRepository.ts
+        Impl/
+          ContentRepositoryImpl.ts
+      controller/
+      routes/
+      validators/
+      content.module.ts
+    asset/
+      dto/
+      service/
+      repository/
+        AssetRepository.ts
+        AssetStorage.ts
+        Impl/
+          AssetRepositoryImpl.ts
+          LocalAssetStorage.ts
+      controller/
+      routes/
+      validators/
+      asset.module.ts
+    wedding-event/
+      dto/
+      service/
+      repository/
+        WeddingEventRepository.ts
+        Impl/
+          WeddingEventRepositoryImpl.ts
+      controller/
+      routes/
+      validators/
+      wedding-event.module.ts
+    category/
+      dto/
+      service/
+      repository/
+        CategoryRepository.ts
+        Impl/
+          CategoryRepositoryImpl.ts
+      controller/
+      routes/
+      validators/
+      category.module.ts
+    settings/
+      dto/
+      service/
+      repository/
+        SettingsRepository.ts
+        Impl/
+          SettingsRepositoryImpl.ts
+      controller/
+      routes/
+      validators/
+      settings.module.ts
+    font/
+      dto/
+      service/
+      repository/
+        FontRepository.ts
+        FontStorage.ts
+        Impl/
+          FontRepositoryImpl.ts
+          LocalFontStorage.ts
+      controller/
+      routes/
+      validators/
+      font.module.ts
+  database/
+    connection.ts
+    migrations/
+      001_create_studio_records.sql
+      002_template_module.sql
+      003_font_module.sql
+      004_gujarati_content_module.sql
+      005_wedding_events.sql
+      006_category_module.sql
+      007_settings_module.sql
+  routes/
+    index.ts
+```
+
+`studio.module.ts` composes the repository, application service, controller, and routes using constructor injection. `StudioRepository` is the domain-side persistence contract; the PostgreSQL implementation receives the shared `Pool`. The font module uses the requested flat feature folders: contracts are in `repository/FontRepository.ts` and `repository/FontStorage.ts`; implementations are in `repository/Impl/FontRepositoryImpl.ts` and `repository/Impl/LocalFontStorage.ts`. Upload validation types and schemas are in `dto/`, and module wiring stays in `font.module.ts`. Controllers contain HTTP mapping only, while Zod schemas and `validateRequest` reject invalid parameters and payloads before service calls.
+
+The application registers API v1 and legacy routes from one central route index. API and database errors are mapped in `common/errors/errorHandler.ts`; unexpected errors are logged by Pino and are not exposed to clients. Helmet, CORS allowlisting, request IDs, request logging, and an API rate limit are applied centrally.
+
+Startup applies the original `001_create_studio_records.sql` plus additive `002_template_module.sql` through `007_settings_module.sql` migrations. Templates are stored in the normalized template tables and are never read from or written to `studio_records`; legacy template JSONB rows are left untouched. Font, Gujarati content, and settings records are copied where their module migrations provide it, with source rows retained. Assets use the existing `assets` table and are not read from or written to `studio_records`. Wedding event presets use the dedicated `wedding_event_presets` table and are never read from or written to `studio_records`. Categories use `template_categories` with additive Gujarati-name and featured fields; category CRUD and snapshot reads never use `studio_records`. Studio settings use the dedicated singleton `app_settings` table; runtime read/update operations do not use `studio_records`. Font and asset binaries are stored through their local storage adapters in `FONT_STORAGE_DIR` and `ASSET_STORAGE_DIR`. The migrations do not reset or recreate application data. `GET /api/v1/openapi.json` serves the OpenAPI definition.
