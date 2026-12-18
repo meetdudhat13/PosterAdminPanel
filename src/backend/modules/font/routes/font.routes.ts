@@ -4,7 +4,7 @@ import multer from 'multer';
 import { AppError } from '../../../common/errors/AppError.ts';
 import { API_ROUTES } from '../../../constants/api.constants.ts';
 import type { createFontController } from '../controller/FontController.ts';
-import { validateFontUpdate, validateFontUpload } from '../validators/font.middleware.ts';
+import { validateFontUpdate, validateFontUpload } from '../validators/font.validators.ts';
 
 const uploadFontFile = multer({
   storage: multer.memoryStorage(),

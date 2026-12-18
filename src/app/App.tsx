@@ -9,8 +9,6 @@ import { DashboardScreen } from '../features/dashboard/DashboardScreen';
 import { CategoriesScreen } from '../features/categories/CategoriesScreen';
 import { WeddingEventsScreen } from '../features/wedding-events/WeddingEventsScreen';
 import { FontLibraryScreen } from '../features/fonts/FontLibraryScreen';
-import { ExtractionHistoryScreen } from '../features/pdf-import/ExtractionHistoryScreen';
-import { PdfImportScreen } from '../features/pdf-import/PdfImportScreen';
 import { AnalyticsScreen } from '../features/analytics/AnalyticsScreen';
 import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { UsersScreen } from '../features/users/UsersScreen';
@@ -30,10 +28,8 @@ import {
   useContentLibraryScreen,
   useCreateTemplateModal,
   useDashboard,
-  useExtractionHistoryScreen,
   useFontFaceStyles,
   useFontLibraryScreen,
-  usePdfImportScreen,
   useSettingsScreen,
   useSidebar,
   useTemplateBuilderScreen,
@@ -56,8 +52,6 @@ export const AppShell: React.FC = () => {
   const builderLeftPanelProps = useBuilderLeftPanel();
   const builderBottomBarProps = useBuilderBottomBar();
   const builderRightPanelProps = useBuilderRightPanel();
-  const pdfImportProps = usePdfImportScreen();
-  const extractionHistoryProps = useExtractionHistoryScreen();
   const assetLibraryProps = useAssetLibraryScreen();
   const fontLibraryProps = useFontLibraryScreen();
   const contentLibraryProps = useContentLibraryScreen();
@@ -88,10 +82,6 @@ export const AppShell: React.FC = () => {
             rightPanelProps={builderRightPanelProps}
           />
         );
-      case 'pdf-import':
-        return <PdfImportScreen {...pdfImportProps} />;
-      case 'extraction-history':
-        return <ExtractionHistoryScreen {...extractionHistoryProps} />;
       case 'assets':
         return <AssetLibraryScreen {...assetLibraryProps} />;
       case 'fonts':

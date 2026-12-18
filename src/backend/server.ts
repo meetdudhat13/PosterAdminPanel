@@ -10,6 +10,7 @@ import { createAssetModule } from './modules/asset/asset.module.ts';
 import { createWeddingEventModule } from './modules/wedding-event/wedding-event.module.ts';
 import { createCategoryModule } from './modules/category/category.module.ts';
 import { createSettingsModule } from './modules/settings/settings.module.ts';
+import { createTemplateModule } from './modules/template/template.module.ts';
 
 await initializeDatabase();
 const contentModule = createContentModule(pool);
@@ -17,13 +18,15 @@ const assetModule = createAssetModule(pool);
 const weddingEventModule = createWeddingEventModule(pool);
 const categoryModule = createCategoryModule(pool);
 const settingsModule = createSettingsModule(pool);
+const templateModule = createTemplateModule(pool);
 const studioModule = createStudioModule(
   pool,
   contentModule.service,
   assetModule.service,
   weddingEventModule.service,
   categoryModule.service,
-  settingsModule.service
+  settingsModule.service,
+  templateModule.service
 );
 const fontModule = createFontModule(pool);
 await fontModule.migrateLegacyFonts();
@@ -36,7 +39,8 @@ const server = createApp(
     assetModule.routes,
     weddingEventModule.routes,
     categoryModule.routes,
-    settingsModule.routes
+    settingsModule.routes,
+    templateModule.routes
   )
 ).listen(env.port, () => {
   logger.info({ port: env.port }, 'Backend listening');

@@ -68,6 +68,24 @@ export const TemplateBuilderScreen: React.FC<TemplateBuilderScreenProps> = ({
 
   const page = activeTemplate.pages.find((p) => p.id === activePageId) ?? activeTemplate.pages[0];
 
+  const computeFitZoom = React.useCallback(() => {
+    if (!page) return 0.9;
+    const stage = canvasStageRef.current;
+    const availW = stage ? Math.max(240, stage.clientWidth - 96) : 720;
+    const availH = stage ? Math.max(240, stage.clientHeight - 96) : 540;
+    const fit = Math.min(availW / Math.max(page.width, 1), availH / Math.max(page.height, 1), 1.0);
+    return Math.max(0.25, Number(fit.toFixed(2)));
+  }, [page]);
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(() => {
+      setZoom(computeFitZoom());
+    });
+    return () => window.cancelAnimationFrame(rafId);
+    // Re-fit when switching template or page dimensions change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTemplate.id, page?.id, page?.width, page?.height]);
+
   useEffect(() => {
     const stage = canvasStageRef.current;
     if (!stage) return;
@@ -280,7 +298,7 @@ export const TemplateBuilderScreen: React.FC<TemplateBuilderScreenProps> = ({
               <Button
                 variant="ghost"
                 size="xs"
-                onClick={() => setZoom(0.85)}
+                onClick={() => setZoom(computeFitZoom())}
                 title="Fit to screen"
                 leftIcon={<Maximize2 className="w-3.5 h-3.5" />}
               >

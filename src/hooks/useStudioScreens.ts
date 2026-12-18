@@ -17,7 +17,6 @@ export const useSidebar = createStudioHook(
   'navigate',
   'sidebarCollapsed',
   'setSidebarCollapsed',
-  'extractionHistory',
   'users'
 );
 export const useTopbar = createStudioHook(
@@ -41,7 +40,6 @@ export const useBreadcrumbs = createStudioHook('route', 'navigate', 'activeTempl
 export const useDashboard = createStudioHook(
   'templates',
   'assets',
-  'extractionHistory',
   'activities',
   'categories',
   'navigate',
@@ -52,7 +50,6 @@ export const useDashboard = createStudioHook(
 export const useTemplatesScreen = createStudioHook(
   'templates',
   'globalSearch',
-  'navigate',
   'setCreateModalOpen',
   'openInBuilder',
   'setPreviewTemplate',
@@ -113,21 +110,6 @@ export const useBuilderRightPanel = createStudioHook(
   'settings',
   'updateSettings'
 );
-export const usePdfImportScreen = createStudioHook(
-  'activePdfFile',
-  'setActivePdfFile',
-  'extractionHistory',
-  'extractedElements',
-  'setExtractedElements',
-  'reconstructAndOpenInBuilder',
-  'notify'
-);
-export const useExtractionHistoryScreen = createStudioHook(
-  'extractionHistory',
-  'navigate',
-  'openHistoryJobForReview',
-  'openInBuilder'
-);
 export const useAssetLibraryScreen = createStudioHook(
   'assets',
   'addAsset',
@@ -174,13 +156,12 @@ export const useCategoriesScreen = createStudioHook(
   'notify'
 );
 export const useUsersScreen = createStudioHook('users', 'inviteUser', 'updateUserRole');
-export const useAnalyticsScreen = createStudioHook('templates', 'extractionHistory');
+export const useAnalyticsScreen = createStudioHook('templates');
 export const useSettingsScreen = createStudioHook('settings', 'updateSettings', 'notify');
 export const useCreateTemplateModal = createStudioHook(
   'createModalOpen',
   'setCreateModalOpen',
-  'createBlankTemplate',
-  'navigate'
+  'createBlankTemplate'
 );
 export const useTemplatePreviewModal = createStudioHook(
   'previewTemplate',

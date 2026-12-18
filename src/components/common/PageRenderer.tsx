@@ -1,7 +1,18 @@
 import { MapPin, QrCode, User } from 'lucide-react';
 import React from 'react';
+import { API_BASE_URL } from '../../services/api/config';
 import type { CanvasElement, TemplatePage } from '../../types';
 import { KankotriArtwork } from '../artwork/KankotriArtwork';
+
+function resolveMediaUrl(url: string | undefined): string | undefined {
+  if (!url) return undefined;
+  if (/^https?:\/\//i.test(url) || url.startsWith('data:') || url.startsWith('blob:')) return url;
+  if (/^https?:\/\//i.test(API_BASE_URL)) {
+    const origin = new URL(API_BASE_URL).origin;
+    return `${origin}${url.startsWith('/') ? url : `/${url}`}`;
+  }
+  return url;
+}
 
 interface PageRendererProps {
   page: TemplatePage;
@@ -35,10 +46,10 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
 
   const renderElementContent = (el: CanvasElement) => {
     switch (el.type) {
-      case 'text':
+      case 'text': {
         return (
           <div
-            className="w-full h-full whitespace-pre-wrap break-words select-none flex items-center"
+            className="w-full h-full select-none flex items-center whitespace-pre-wrap break-words"
             style={{
               fontFamily: el.fontFamily ? `'${el.fontFamily}', 'Noto Sans Gujarati', sans-serif` : undefined,
               fontSize: `${el.fontSize ?? 14}px`,
@@ -58,12 +69,13 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
             <span className="w-full">{el.text}</span>
           </div>
         );
+      }
 
       case 'illustration':
       case 'divider':
         return el.imageUrl ? (
           <img
-            src={el.imageUrl}
+            src={resolveMediaUrl(el.imageUrl)}
             alt={el.name}
             className="w-full h-full object-contain"
             draggable={false}
@@ -99,7 +111,41 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
           />
         );
 
-      case 'image':
+      case 'image': {
+        const hasExplicitFrame =
+          el.stroke !== undefined ||
+          el.strokeWidth !== undefined ||
+          el.fill !== undefined ||
+          el.borderRadius !== undefined;
+        return (
+          <div
+            className="w-full h-full overflow-hidden flex flex-col items-center justify-center"
+            style={{
+              borderRadius: el.shapeKind === 'circle' ? '9999px' : `${el.borderRadius ?? 0}px`,
+              borderStyle: hasExplicitFrame && (el.stroke || el.strokeWidth) ? 'solid' : undefined,
+              borderColor: el.stroke,
+              borderWidth: el.strokeWidth ?? (el.stroke ? 1 : 0),
+              backgroundColor: el.fill ?? (el.imageUrl ? 'transparent' : '#FAF4E8'),
+            }}
+          >
+            {el.imageUrl ? (
+              <img
+                src={resolveMediaUrl(el.imageUrl)}
+                alt={el.name}
+                className="w-full h-full"
+                style={{ objectFit: el.objectFit ?? 'cover' }}
+                draggable={false}
+              />
+            ) : (
+              <div className="flex flex-col items-center justify-center text-[#862C43]/70 p-2 text-center border border-dashed border-[#D1A65A] rounded w-full h-full">
+                <User className="w-7 h-7 mb-1 opacity-70" />
+                <span className="text-[10px] font-medium">Image</span>
+              </div>
+            )}
+          </div>
+        );
+      }
+
       case 'photo-frame':
         return (
           <div
@@ -113,7 +159,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
           >
             {el.imageUrl ? (
               <img
-                src={el.imageUrl}
+                src={resolveMediaUrl(el.imageUrl)}
                 alt={el.name}
                 className="w-full h-full"
                 style={{ objectFit: el.objectFit ?? 'cover' }}
@@ -122,7 +168,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
             ) : (
               <div className="flex flex-col items-center justify-center text-[#862C43]/70 p-2 text-center">
                 <User className="w-7 h-7 mb-1 opacity-70" />
-                <span className="text-[10px] font-medium">{el.type === 'photo-frame' ? 'Couple Photo' : 'Image'}</span>
+                <span className="text-[10px] font-medium">Couple Photo</span>
               </div>
             )}
           </div>
@@ -218,7 +264,7 @@ export const PageRenderer: React.FC<PageRendererProps> = ({
       >
         {page.backgroundImageUrl && (
           <img
-            src={page.backgroundImageUrl}
+            src={resolveMediaUrl(page.backgroundImageUrl)}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"

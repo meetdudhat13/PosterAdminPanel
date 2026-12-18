@@ -3,8 +3,6 @@ export type RouteId =
   | 'templates'
   | 'my-designs'
   | 'builder'
-  | 'pdf-import'
-  | 'extraction-history'
   | 'assets'
   | 'fonts'
   | 'content-library'
@@ -42,8 +40,6 @@ export type ArtworkKey =
   | 'swastik-om'
   | 'divider-ornate'
   | 'couple-silhouette';
-
-export type ExtractionMethod = 'direct' | 'ocr' | 'ai-segment' | 'manual';
 
 export interface CanvasElement {
   id: string;
@@ -85,9 +81,6 @@ export interface CanvasElement {
     qrLabel?: string;
     events?: Array<{ title: string; date: string; time: string }>;
   };
-  // Extraction provenance
-  extractionSource?: ExtractionMethod;
-  confidence?: number;
 }
 
 export interface TemplatePage {
@@ -116,63 +109,6 @@ export interface KankotriTemplate {
   sourceType: 'Scratch' | 'PDF Import';
   pages: TemplatePage[];
   tags: string[];
-}
-
-export type ExtractionTaskStatus = 'Pending' | 'Processing' | 'Completed' | 'Needs Review' | 'Failed';
-
-export interface ExtractionStepItem {
-  id: string;
-  label: string;
-  detail: string;
-  status: ExtractionTaskStatus;
-  progress: number;
-  durationMs?: number;
-}
-
-export type ExtractedCategory =
-  | 'text'
-  | 'images'
-  | 'vectors'
-  | 'backgrounds'
-  | 'decorations'
-  | 'unknown';
-
-export interface ExtractedElement {
-  id: string;
-  pageNumber: number;
-  name: string;
-  category: ExtractedCategory;
-  targetType: ElementType;
-  method: ExtractionMethod;
-  confidence: number;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  text?: string;
-  fontFamily?: string;
-  fontSize?: number;
-  color?: string;
-  artworkKey?: ArtworkKey;
-  fill?: string;
-  stroke?: string;
-  isBackground?: boolean;
-  groupId?: string;
-  needsReview?: boolean;
-  notes?: string;
-}
-
-export interface PdfExtractionRecord {
-  id: string;
-  fileName: string;
-  fileSize: string;
-  pageCount: number;
-  uploadedAt: string;
-  status: 'Completed' | 'Needs Review' | 'Reconstructed';
-  extractedCount: number;
-  ocrCount: number;
-  unknownCount: number;
-  reconstructedTemplateId?: string;
 }
 
 export type AssetCategory =
@@ -275,7 +211,7 @@ export interface TeamUser {
 
 export interface ActivityLogItem {
   id: string;
-  action: 'Template Created' | 'Template Published' | 'Asset Uploaded' | 'Template Updated' | 'PDF Imported';
+  action: 'Template Created' | 'Template Published' | 'Asset Uploaded' | 'Template Updated';
   target: string;
   actor: string;
   timestamp: string;

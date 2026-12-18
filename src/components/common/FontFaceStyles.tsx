@@ -11,7 +11,7 @@ const FORMAT_LABELS: Record<FontItem['format'], string> = {
 };
 
 export const FontFaceStyles: React.FC<ReturnType<typeof useFontFaceStyles>> = ({ fonts }) => {
-  const rules = fonts
+  const libraryRules = fonts
     .filter((font) => font.status === 'Active' && font.fileUrl && font.cssFamily)
     .map(
       (font) =>
@@ -19,5 +19,5 @@ export const FontFaceStyles: React.FC<ReturnType<typeof useFontFaceStyles>> = ({
     )
     .join('\n');
 
-  return <style>{rules}</style>;
+  return <style>{libraryRules}</style>;
 };

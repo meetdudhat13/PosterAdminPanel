@@ -4,8 +4,6 @@ import {
   CalendarHeart,
   ChevronDown,
   ChevronRight,
-  FileClock,
-  FileUp,
   FolderKanban,
   FolderOpen,
   Image,
@@ -47,8 +45,6 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'Design Studio',
     items: [
       { id: 'builder', label: 'Template Builder', icon: PenTool },
-      { id: 'pdf-import', label: 'PDF Import', icon: FileUp },
-      { id: 'extraction-history', label: 'Extraction History', icon: FileClock },
     ],
   },
   {
@@ -76,7 +72,6 @@ export const AppSidebar: React.FC<ReturnType<typeof useSidebar>> = ({
   navigate,
   sidebarCollapsed,
   setSidebarCollapsed,
-  extractionHistory,
   users,
 }) => {
   const currentUser = users.find((user) => user.status === 'Active') ?? users[0];
@@ -87,8 +82,6 @@ export const AppSidebar: React.FC<ReturnType<typeof useSidebar>> = ({
     .slice(0, 2)
     .toUpperCase() ?? '';
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
-
-  const needsReviewCount = extractionHistory.filter((j) => j.status === 'Needs Review').length;
 
   const toggleGroup = (title: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [title]: !prev[title] }));
@@ -174,7 +167,6 @@ export const AppSidebar: React.FC<ReturnType<typeof useSidebar>> = ({
                   {group.items.map((item) => {
                     const Icon = item.icon;
                     const active = route === item.id;
-                    const showReviewDot = item.id === 'extraction-history' && needsReviewCount > 0;
                     return (
                       <li key={item.id}>
                         <button
@@ -192,14 +184,7 @@ export const AppSidebar: React.FC<ReturnType<typeof useSidebar>> = ({
                           )}
                           <Icon className="w-4 h-4 shrink-0" />
                           {!sidebarCollapsed && (
-                            <>
-                              <span className="truncate flex-1 text-left">{item.label}</span>
-                              {showReviewDot && (
-                                <span className="px-1.5 py-0.2 text-[10px] rounded bg-[#D1A65A]/20 text-[#F1CF8E] font-medium">
-                                  {needsReviewCount}
-                                </span>
-                              )}
-                            </>
+                            <span className="truncate flex-1 text-left">{item.label}</span>
                           )}
                         </button>
                       </li>

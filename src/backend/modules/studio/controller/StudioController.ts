@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express';
-import { asyncHandler } from '../../../../common/utils/asyncHandler.ts';
-import type { StudioService } from '../../application/StudioService.ts';
-import type { ResourceName, StoredRecord } from '../../domain/resources.ts';
+import { asyncHandler } from '../../../common/utils/asyncHandler.ts';
+import type { StudioService } from '../service/StudioService.ts';
+import type { ResourceName, StoredRecord } from '../dto/studio.dto.ts';
 
 export function createStudioController(service: StudioService) {
   const health: RequestHandler = asyncHandler(async (_request, response) => {

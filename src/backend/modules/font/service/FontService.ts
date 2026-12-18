@@ -4,7 +4,7 @@ import { logger } from '../../../config/logger.config.ts';
 import type { FontItem } from '../../../../types/index.ts';
 import type { FontFormat, FontRepository } from '../repository/FontRepository.ts';
 import type { FontStorage } from '../repository/FontStorage.ts';
-import type { FontUploadInput, UploadedFont } from '../dto/font.types.ts';
+import type { FontUploadInput, UploadedFont } from '../dto/font.dto.ts';
 
 const FORMAT_BY_EXTENSION: Record<string, FontFormat> = {
   '.ttf': 'TTF',

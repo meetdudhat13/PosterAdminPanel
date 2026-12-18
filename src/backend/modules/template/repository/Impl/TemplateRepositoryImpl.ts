@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import type { Pool, PoolClient, QueryResultRow } from 'pg';
-import type { CanvasElement, KankotriTemplate, TemplatePage } from '../../../../types/index.ts';
-import { canvasElementSchema } from '../application/dto/template.dto.ts';
-import type { TemplateRepository } from '../domain/TemplateRepository.ts';
-import { logger } from '../../../config/logger.config.ts';
+import type { CanvasElement, KankotriTemplate, TemplatePage } from '../../../../../types/index.ts';
+import { canvasElementSchema } from '../../dto/template.dto.ts';
+import type { TemplateRepository } from '../TemplateRepository.ts';
+import { logger } from '../../../../config/logger.config.ts';
 
 interface TemplateRow extends QueryResultRow {
   id: string;
@@ -244,7 +244,7 @@ function toTemplate(row: TemplateRow, pages: TemplatePage[], tags: string[]): Ka
   };
 }
 
-export class PostgresTemplateRepository implements TemplateRepository {
+export class TemplateRepositoryImpl implements TemplateRepository {
   private readonly pool: Pool;
 
   constructor(pool: Pool) {
@@ -360,7 +360,6 @@ export class PostgresTemplateRepository implements TemplateRepository {
     createVersion = true
   ): Promise<void> {
     if (!template.pages.length) throw new Error(`Template "${template.id}" must contain at least one page.`);
-    debugger;
     const categoryId = await this.ensureCategory(client, template.category || 'Uncategorized');
     const firstPage = template.pages[0];
     const metadata = {
@@ -525,3 +524,5 @@ export class PostgresTemplateRepository implements TemplateRepository {
     return fallback.rows[0].id;
   }
 }
+
+export { TemplateRepositoryImpl as PostgresTemplateRepository };

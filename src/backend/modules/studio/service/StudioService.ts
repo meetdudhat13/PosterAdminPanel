@@ -1,7 +1,7 @@
-import type { StudioRepository } from '../domain/StudioRepository.ts';
-import type { ResourceName, StoredRecord, StudioSnapshot } from '../domain/resources.ts';
-import type { TemplateService } from '../../template/application/TemplateService.ts';
-import { templateRecordSchema } from '../../template/application/dto/template.dto.ts';
+import type { StudioRepository } from '../repository/StudioRepository.ts';
+import type { ResourceName, StoredRecord, StudioSnapshot } from '../dto/studio.dto.ts';
+import type { TemplateService } from '../../template/service/TemplateService.ts';
+import { templateRecordSchema } from '../../template/dto/template.dto.ts';
 import type { ContentService } from '../../content/service/ContentService.ts';
 import { AppError } from '../../../common/errors/AppError.ts';
 import type { AssetService } from '../../asset/service/AssetService.ts';
@@ -77,5 +77,4 @@ export class StudioService {
   checkConnection(): Promise<void> {
     return this.repository.checkConnection();
   }
-
 }

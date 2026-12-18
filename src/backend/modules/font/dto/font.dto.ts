@@ -1,4 +1,18 @@
 import { z } from 'zod';
+import type { FontItem } from '../../../../types/index.ts';
+
+export type FontUploadRecord = FontItem;
+
+export interface FontUploadInput {
+  name: string;
+  languages: FontItem['languages'];
+}
+
+export interface UploadedFont {
+  originalName: string;
+  buffer: Buffer;
+  size: number;
+}
 
 export const fontUploadSchema = z.object({
   name: z.string().trim().min(1).max(100),

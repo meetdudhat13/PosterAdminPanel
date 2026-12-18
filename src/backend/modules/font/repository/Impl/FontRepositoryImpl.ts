@@ -1,7 +1,7 @@
 import type { Pool, PoolClient, QueryResultRow } from 'pg';
 import type { FontItem } from '../../../../../types/index.ts';
 import type { FontFileRecord, FontFormat, FontRepository, NewFontRecord } from '../FontRepository.ts';
-import type { FontUploadRecord } from '../../dto/font.types.ts';
+import type { FontUploadRecord } from '../../dto/font.dto.ts';
 import { AppError } from '../../../../common/errors/AppError.ts';
 
 interface FontRow extends QueryResultRow {

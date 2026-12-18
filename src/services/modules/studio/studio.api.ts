@@ -1,4 +1,4 @@
-import type { ActivityLogItem, AssetItem, CategoryItem, ExtractedElement, FontItem, GujaratiContentItem, KankotriTemplate, PdfExtractionRecord, TeamUser, WeddingEventItem } from '../../../types';
+import type { ActivityLogItem, AssetItem, CategoryItem, FontItem, GujaratiContentItem, KankotriTemplate, TeamUser, WeddingEventItem } from '../../../types';
 import { apiClient } from '../../api/clients/apiClient';
 import { STUDIO_ENDPOINTS } from '../../api/endpoints/studioEndpoints';
 import { fetchFonts } from '../fonts/fonts.api';
@@ -11,8 +11,6 @@ import type { StudioSettings } from '../../../store/useStudio';
 
 export interface StudioData {
   templates: KankotriTemplate[];
-  extractionHistory: PdfExtractionRecord[];
-  extractedElements: ExtractedElement[];
   assets: AssetItem[];
   fonts: FontItem[];
   contents: GujaratiContentItem[];
@@ -33,7 +31,15 @@ export async function fetchStudioData(signal?: AbortSignal): Promise<StudioData>
     fetchCategories(signal),
     fetchSettings(signal),
   ]);
-  return { ...snapshot.data, fonts, contents, assets, events, categories, settings: [settings] };
+  return {
+    ...snapshot.data,
+    fonts,
+    contents,
+    assets,
+    events,
+    categories,
+    settings: [settings],
+  };
 }
 
 export async function applyStudioResourceChanges(

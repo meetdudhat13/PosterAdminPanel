@@ -23,6 +23,10 @@ const openApiDocument = {
         responses: { '204': { description: 'Changes saved' }, '400': { description: 'Invalid request' } },
       },
     },
+    [`${API_ROUTES.TEMPLATES}`]: {
+      get: { summary: 'List Kankotri templates', responses: { '200': { description: 'Template records' } } },
+      patch: { summary: 'Apply template upserts and deletions', responses: { '204': { description: 'Changes saved' }, '400': { description: 'Invalid template payload' } } },
+    },
     [`${API_ROUTES.FONTS}`]: {
       get: { summary: 'List fonts', responses: { '200': { description: 'Font records' } } },
       post: {
@@ -109,7 +113,8 @@ export function createApiRoutes(
   assetRoutes?: ExpressRouter,
   weddingEventRoutes?: ExpressRouter,
   categoryRoutes?: ExpressRouter,
-  settingsRoutes?: ExpressRouter
+  settingsRoutes?: ExpressRouter,
+  templateRoutes?: ExpressRouter
 ): Router {
   const router = Router();
   router.use(API_VERSION, studioRoutes);
@@ -119,6 +124,7 @@ export function createApiRoutes(
   if (weddingEventRoutes) router.use(API_VERSION, weddingEventRoutes);
   if (categoryRoutes) router.use(API_VERSION, categoryRoutes);
   if (settingsRoutes) router.use(API_VERSION, settingsRoutes);
+  if (templateRoutes) router.use(API_VERSION, templateRoutes);
   router.use(LEGACY_API_PREFIX, studioRoutes);
   router.use(LEGACY_API_PREFIX, fontRoutes);
   if (contentRoutes) router.use(LEGACY_API_PREFIX, contentRoutes);
@@ -126,6 +132,7 @@ export function createApiRoutes(
   if (weddingEventRoutes) router.use(LEGACY_API_PREFIX, weddingEventRoutes);
   if (categoryRoutes) router.use(LEGACY_API_PREFIX, categoryRoutes);
   if (settingsRoutes) router.use(LEGACY_API_PREFIX, settingsRoutes);
+  if (templateRoutes) router.use(LEGACY_API_PREFIX, templateRoutes);
   router.get(`${API_VERSION}${API_ROUTES.OPENAPI}`, (_request, response) => response.json(openApiDocument));
   router.get(`${LEGACY_API_PREFIX}${API_ROUTES.OPENAPI}`, (_request, response) => response.json(openApiDocument));
   return router;
