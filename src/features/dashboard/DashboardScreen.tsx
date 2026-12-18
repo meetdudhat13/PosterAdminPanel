@@ -1,11 +1,9 @@
 import {
   ArrowUpRight,
   BookOpen,
-  FileUp,
   ImagePlus,
   Layers,
   Plus,
-  Sparkles,
 } from 'lucide-react';
 import React from 'react';
 import { PageRenderer } from '../../components/common/PageRenderer';
@@ -17,7 +15,6 @@ import type { useDashboard } from '../../hooks/useStudioScreens';
 export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
   templates,
   assets,
-  extractionHistory,
   activities,
   categories,
   navigate,
@@ -35,7 +32,6 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
     { label: 'Drafts', value: draftCount, meta: 'In design review' },
     { label: 'Total Assets', value: assets.length, meta: 'Vectors & textures' },
     { label: 'Premium Templates', value: premiumCount, meta: 'Pro tier catalog' },
-    { label: 'PDF Imports', value: extractionHistory.length, meta: `${extractionHistory.filter((j) => j.status === 'Needs Review').length} needs review` },
   ];
 
   const topTemplates = [...templates].sort((a, b) => b.usageCount - a.usageCount).slice(0, 4);
@@ -61,31 +57,21 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
     <div className="space-y-6">
       <PageHeader
         title="Studio Overview"
-        description="Production metrics, recent PDF reconstructions, and active Gujarati Kankotri templates."
+        description="Production metrics, recent activity, and active Gujarati Kankotri templates."
         actions={
-          <>
-            <Button
-              variant="secondary"
-              size="md"
-              leftIcon={<FileUp className="w-4 h-4" />}
-              onClick={() => navigate('pdf-import')}
-            >
-              Import PDF
-            </Button>
-            <Button
-              variant="primary"
-              size="md"
-              leftIcon={<Plus className="w-4 h-4" />}
-              onClick={() => setCreateModalOpen(true)}
-            >
-              Create New Template
-            </Button>
-          </>
+          <Button
+            variant="primary"
+            size="md"
+            leftIcon={<Plus className="w-4 h-4" />}
+            onClick={() => setCreateModalOpen(true)}
+          >
+            Create New Template
+          </Button>
         }
       />
 
       {/* Compact metric strip */}
-      <section aria-label="Platform statistics" className="bg-white border border-[#E8E5E0] rounded-lg grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[#E8E5E0]">
+      <section aria-label="Platform statistics" className="bg-white border border-[#E8E5E0] rounded-lg grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-[#E8E5E0]">
         {stats.map((stat) => (
           <div key={stat.label} className="px-4 py-3.5">
             <div className="text-[11.5px] font-medium text-[#777481]">{stat.label}</div>
@@ -98,7 +84,7 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
       </section>
 
       {/* Quick Actions Bar */}
-      <section aria-label="Quick actions" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <section aria-label="Quick actions" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button
           type="button"
           onClick={() => setCreateModalOpen(true)}
@@ -110,24 +96,7 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
             </div>
             <div>
               <div className="text-[13px] font-medium text-[#252333]">Create New Template</div>
-              <div className="text-[11.5px] text-[#777481]">Scratch or PDF workflow</div>
-            </div>
-          </div>
-          <ArrowUpRight className="w-4 h-4 text-[#9895A1] group-hover:text-[#862C43]" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigate('pdf-import')}
-          className="flex items-center justify-between p-3.5 bg-white border border-[#E8E5E0] rounded-lg hover:border-[#862C43]/50 transition-colors text-left group"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-md bg-[#FAF3E4] text-[#9A6F2B] flex items-center justify-center shrink-0">
-              <FileUp className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="text-[13px] font-medium text-[#252333]">Import PDF</div>
-              <div className="text-[11.5px] text-[#777481]">Extract & reconstruct layers</div>
+              <div className="text-[11.5px] text-[#777481]">Start in visual builder</div>
             </div>
           </div>
           <ArrowUpRight className="w-4 h-4 text-[#9895A1] group-hover:text-[#862C43]" />
@@ -310,7 +279,7 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
           </div>
         </div>
 
-        {/* Right 4 cols: Recent Activity + PDF Queue */}
+        {/* Right 4 cols: Recent Activity */}
         <div className="xl:col-span-4 space-y-5">
           <div className="bg-white border border-[#E8E5E0] rounded-lg">
             <div className="px-4 py-3.5 border-b border-[#E8E5E0] flex items-center justify-between">
@@ -322,11 +291,7 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
                 <div key={act.id} className="px-4 py-3 flex items-start gap-2.5">
                   <span
                     className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
-                      act.action === 'Template Published'
-                        ? 'bg-[#27845B]'
-                        : act.action === 'PDF Imported'
-                          ? 'bg-[#B88B45]'
-                          : 'bg-[#862C43]'
+                      act.action === 'Template Published' ? 'bg-[#27845B]' : 'bg-[#862C43]'
                     }`}
                   />
                   <div className="min-w-0 flex-1">
@@ -336,37 +301,6 @@ export const DashboardScreen: React.FC<ReturnType<typeof useDashboard>> = ({
                       {act.actor} • {act.timestamp}
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white border border-[#E8E5E0] rounded-lg p-4">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#B88B45]" />
-                <h2 className="text-sm font-semibold text-[#252333]">PDF Extraction Queue</h2>
-              </div>
-              <Button variant="ghost" size="xs" onClick={() => navigate('extraction-history')}>
-                History
-              </Button>
-            </div>
-            <div className="space-y-2.5">
-              {extractionHistory.slice(0, 3).map((job) => (
-                <div
-                  key={job.id}
-                  className="p-2.5 rounded-md border border-[#E8E5E0] bg-[#FAF9F7] flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#252333] truncate">{job.fileName}</div>
-                    <div className="text-[11px] text-[#777481]">
-                      {job.pageCount} pages • {job.extractedCount} elements
-                    </div>
-                  </div>
-                  <StatusBadge
-                    label={job.status}
-                    tone={job.status === 'Needs Review' ? 'warning' : 'success'}
-                  />
                 </div>
               ))}
             </div>

@@ -5,7 +5,7 @@ import { AppError } from '../../../common/errors/AppError.ts';
 import type { Request } from 'express';
 import type { FontItem } from '../../../../types/index.ts';
 import type { FontService } from '../service/FontService.ts';
-import type { FontUploadInput } from '../dto/font.types.ts';
+import type { FontUploadInput } from '../dto/font.dto.ts';
 
 const MIME_TYPES = {
   TTF: 'font/ttf',

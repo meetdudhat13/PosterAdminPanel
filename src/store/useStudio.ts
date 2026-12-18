@@ -4,11 +4,9 @@ import type {
   AssetItem,
   CanvasElement,
   CategoryItem,
-  ExtractedElement,
   FontItem,
   GujaratiContentItem,
   KankotriTemplate,
-  PdfExtractionRecord,
   RouteId,
   TeamUser,
   TemplatePage,
@@ -84,15 +82,6 @@ export interface StudioContextValue {
   saveBuilderDraft: () => Promise<void>;
   publishBuilderTemplate: () => Promise<void>;
   builderDirty: boolean;
-
-  // PDF Import & Extraction
-  extractionHistory: PdfExtractionRecord[];
-  activePdfFile: { name: string; size: string; pageCount: number } | null;
-  setActivePdfFile: (file: { name: string; size: string; pageCount: number } | null) => void;
-  extractedElements: ExtractedElement[];
-  setExtractedElements: React.Dispatch<React.SetStateAction<ExtractedElement[]>>;
-  reconstructAndOpenInBuilder: (jobTitle: string, elements: ExtractedElement[]) => Promise<void>;
-  openHistoryJobForReview: (job: PdfExtractionRecord) => void;
 
   // Resources
   assets: AssetItem[];

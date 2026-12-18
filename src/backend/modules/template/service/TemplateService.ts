@@ -1,4 +1,4 @@
-import type { TemplateRepository } from '../domain/TemplateRepository.ts';
+import type { TemplateRepository } from '../repository/TemplateRepository.ts';
 import type { KankotriTemplate } from '../../../../types/index.ts';
 
 export class TemplateService {
@@ -15,5 +15,4 @@ export class TemplateService {
   applyChanges(upsert: KankotriTemplate[], deleteIds: string[]): Promise<void> {
     return this.repository.applyChanges(upsert, deleteIds);
   }
-
 }

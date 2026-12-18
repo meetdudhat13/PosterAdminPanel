@@ -1,8 +1,8 @@
 import type { Pool } from 'pg';
-import type { StudioRepository } from '../domain/StudioRepository.ts';
-import type { ResourceName, StoredRecord, StudioSnapshot } from '../domain/resources.ts';
+import type { StudioRepository } from '../StudioRepository.ts';
+import type { ResourceName, StoredRecord, StudioSnapshot } from '../../dto/studio.dto.ts';
 
-export class PostgresStudioRepository implements StudioRepository {
+export class StudioRepositoryImpl implements StudioRepository {
   private readonly pool: Pool;
 
   constructor(pool: Pool) {
@@ -11,12 +11,10 @@ export class PostgresStudioRepository implements StudioRepository {
 
   async getSnapshot(): Promise<StudioSnapshot> {
     const result = await this.pool.query<{ resource: ResourceName; payload: StoredRecord }>(
-      "SELECT resource, payload FROM studio_records WHERE resource NOT IN ('templates', 'fonts', 'contents', 'assets', 'events', 'categories', 'settings') ORDER BY updated_at DESC"
+      "SELECT resource, payload FROM studio_records WHERE resource NOT IN ('templates', 'fonts', 'contents', 'assets', 'events', 'categories', 'settings', 'extractionHistory', 'extractedElements') ORDER BY updated_at DESC"
     );
     const snapshot: StudioSnapshot = {
       templates: [],
-      extractionHistory: [],
-      extractedElements: [],
       assets: [],
       fonts: [],
       contents: [],

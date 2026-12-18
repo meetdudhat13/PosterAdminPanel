@@ -1,4 +1,4 @@
-import type { ResourceName, StoredRecord, StudioSnapshot } from './resources.ts';
+import type { ResourceName, StoredRecord, StudioSnapshot } from '../dto/studio.dto.ts';
 
 export interface StudioRepository {
   getSnapshot(): Promise<StudioSnapshot>;

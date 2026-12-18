@@ -4,11 +4,9 @@ import type {
   AssetItem,
   CanvasElement,
   CategoryItem,
-  ExtractedElement,
   FontItem,
   GujaratiContentItem,
   KankotriTemplate,
-  PdfExtractionRecord,
   RouteId,
   TeamUser,
   TemplatePage,
@@ -93,10 +91,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [pastHistory, setPastHistory] = useState<KankotriTemplate[]>([]);
   const [futureHistory, setFutureHistory] = useState<KankotriTemplate[]>([]);
 
-  const [extractionHistory, setExtractionHistory] = useState<PdfExtractionRecord[]>([]);
-  const [activePdfFile, setActivePdfFile] = useState<{ name: string; size: string; pageCount: number } | null>(null);
-  const [extractedElements, setExtractedElements] = useState<ExtractedElement[]>([]);
-
   const [assets, setAssets] = useState<AssetItem[]>([]);
   const [fonts, setFonts] = useState<FontItem[]>([]);
   const [contents, setContents] = useState<GujaratiContentItem[]>([]);
@@ -177,8 +171,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       (data) => {
         if (cancelled) return;
         setTemplates(data.templates);
-        setExtractionHistory(data.extractionHistory);
-        setExtractedElements(data.extractedElements);
         setAssets(data.assets);
         setFonts(data.fonts);
         setContents(data.contents);
@@ -222,8 +214,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     const snapshot: StudioData = {
       templates,
-      extractionHistory,
-      extractedElements,
       assets,
       fonts,
       contents,
@@ -275,8 +265,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, [
     isHydrated,
     templates,
-    extractionHistory,
-    extractedElements,
     assets,
     fonts,
     contents,
@@ -715,100 +703,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     notify('Template published', `"${published.name}" is now live for Festival Poster Maker Android.`);
   }, [activeTemplate, logActivity, notify, persistTemplateChanges]);
 
-  const reconstructAndOpenInBuilder = useCallback(
-    async (jobTitle: string, elements: ExtractedElement[]) => {
-      const pageNumbers = Array.from(new Set(elements.map((e) => e.pageNumber))).sort((a, b) => a - b);
-      const pages: TemplatePage[] = (pageNumbers.length > 0 ? pageNumbers : [1]).map((pageNum) => {
-        const pageItems = elements.filter((e) => e.pageNumber === pageNum);
-        const bgItem = pageItems.find((e) => e.isBackground || e.category === 'backgrounds');
-        const canvasEls: CanvasElement[] = pageItems
-          .filter((e) => e.id !== bgItem?.id)
-          .map((e) => ({
-            id: uid('el'),
-            name: e.name,
-            type: e.targetType,
-            x: e.x,
-            y: e.y,
-            width: e.width,
-            height: e.height,
-            rotation: 0,
-            opacity: 1,
-            visible: true,
-            locked: false,
-            groupId: e.groupId,
-            text: e.text,
-            fontFamily: e.fontFamily ?? 'Noto Sans Gujarati',
-            fontSize: e.fontSize ?? 15,
-            fontWeight: 600,
-            color: e.color ?? '#252333',
-            textAlign: 'center',
-            lineHeight: 1.45,
-            fill: e.fill,
-            stroke: e.stroke,
-            artworkKey: e.artworkKey,
-            tintColor: '#D1A65A',
-            extractionSource: e.method,
-            confidence: e.confidence,
-          }));
-
-        return {
-          id: uid('pg'),
-          name: `Extracted Page ${pageNum}`,
-          width: 420,
-          height: 594,
-          backgroundColor: bgItem?.fill ?? '#FFFBF2',
-          backgroundPattern: 'parchment',
-          elements: canvasEls,
-        };
-      });
-
-      const cleanTitle = jobTitle.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ');
-      const newTpl: KankotriTemplate = {
-        id: uid('tpl'),
-        name: cleanTitle || 'Reconstructed Kankotri',
-        category: 'Traditional',
-        style: 'Traditional',
-        language: 'Gujarati',
-        status: 'Draft',
-        tier: 'Premium',
-        updatedAt: formatNow(),
-        createdAt: formatNow().slice(0, 10),
-        usageCount: 0,
-        author: users.find((user) => user.status === 'Active')?.name ?? '',
-        sourceType: 'PDF Import',
-        tags: ['PDF Reconstructed', 'Gujarati'],
-        pages,
-      };
-
-      if (!(await persistTemplateChanges([newTpl]))) return;
-      setTemplates((prev) => [newTpl, ...prev]);
-      setExtractionHistory((prev) => [
-        {
-          id: uid('job'),
-          fileName: jobTitle,
-          fileSize: activePdfFile?.size ?? '4.8 MB',
-          pageCount: pages.length,
-          uploadedAt: formatNow(),
-          status: 'Reconstructed',
-          extractedCount: elements.length,
-          ocrCount: elements.filter((e) => e.method === 'ocr').length,
-          unknownCount: elements.filter((e) => e.category === 'unknown').length,
-          reconstructedTemplateId: newTpl.id,
-        },
-        ...prev,
-      ]);
-      logActivity('PDF Imported', `${jobTitle} → ${newTpl.name}`);
-      loadTemplateIntoBuilder(newTpl);
-      notify('Reconstructed in Template Builder', `${elements.length} PDF elements converted to editable layers.`);
-    },
-    [activePdfFile?.size, loadTemplateIntoBuilder, logActivity, notify, persistTemplateChanges, users]
-  );
-
-  const openHistoryJobForReview = useCallback((job: PdfExtractionRecord) => {
-    setActivePdfFile({ name: job.fileName, size: job.fileSize, pageCount: job.pageCount });
-    setRoute('pdf-import');
-  }, []);
-
   // Assets
   const addAsset = useCallback(
     async (asset: RegisterAssetInput) => {
@@ -1094,13 +988,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       saveBuilderDraft,
       publishBuilderTemplate,
       builderDirty,
-      extractionHistory,
-      activePdfFile,
-      setActivePdfFile,
-      extractedElements,
-      setExtractedElements,
-      reconstructAndOpenInBuilder,
-      openHistoryJobForReview,
       assets,
       addAsset,
       updateAsset,
@@ -1172,11 +1059,6 @@ export const StudioProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       saveBuilderDraft,
       publishBuilderTemplate,
       builderDirty,
-      extractionHistory,
-      activePdfFile,
-      extractedElements,
-      reconstructAndOpenInBuilder,
-      openHistoryJobForReview,
       assets,
       addAsset,
       updateAsset,

@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 export const RESOURCE_NAMES = [
   'templates',
-  'extractionHistory',
-  'extractedElements',
   'assets',
   'fonts',
   'contents',
@@ -33,8 +31,6 @@ export const resourceChangesSchema = z.object({
 
 export interface StudioSnapshot {
   templates: StoredRecord[];
-  extractionHistory: StoredRecord[];
-  extractedElements: StoredRecord[];
   assets: StoredRecord[];
   fonts: StoredRecord[];
   contents: StoredRecord[];

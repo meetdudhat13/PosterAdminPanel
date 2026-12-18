@@ -18,17 +18,41 @@ src/backend/
     utils/
   modules/
     studio/
-      domain/
-      application/
-      infrastructure/
-      presentation/
+      controller/
+      dto/
+      repository/
+        StudioRepository.ts
+        Impl/
+          StudioRepositoryImpl.ts
+      routes/
+      service/
+      validators/
       studio.module.ts
     template/
-      domain/
-      application/
-      infrastructure/
-      presentation/
+      controller/
+      dto/
+      repository/
+        TemplateRepository.ts
+        Impl/
+          TemplateRepositoryImpl.ts
+      routes/
+      service/
+      validators/
       template.module.ts
+    pdf-extraction/
+      clients/
+      controller/
+      dto/
+      repository/
+        PdfExtractionRepository.ts
+        PdfExtractionStorage.ts
+        Impl/
+          PdfExtractionRepositoryImpl.ts
+          LocalPdfExtractionStorage.ts
+      routes/
+      service/
+      validators/
+      pdf-extraction.module.ts
     content/
       dto/
       service/

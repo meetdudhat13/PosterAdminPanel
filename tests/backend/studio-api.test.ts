@@ -508,7 +508,7 @@ test('Studio API preserves versioned and legacy contracts and validates updates'
 
 test('normalized template reads reconstruct the existing frontend template contract', async () => {
   const { PostgresTemplateRepository } = await import(
-    '../../src/backend/modules/template/infrastructure/PostgresTemplateRepository.ts'
+    '../../src/backend/modules/template/repository/Impl/TemplateRepositoryImpl.ts'
   );
   const pool = {
     query: async (statement: string) => {
@@ -603,7 +603,7 @@ test('normalized template reads reconstruct the existing frontend template contr
 
 test('normalized template reads recover missing element geometry instead of failing the snapshot', async () => {
   const { PostgresTemplateRepository } = await import(
-    '../../src/backend/modules/template/infrastructure/PostgresTemplateRepository.ts'
+    '../../src/backend/modules/template/repository/Impl/TemplateRepositoryImpl.ts'
   );
   const pool = {
     query: async (statement: string) => {

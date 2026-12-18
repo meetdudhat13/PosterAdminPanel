@@ -12,7 +12,7 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
     id: 'dashboard',
     label: 'Dashboard',
     section: 'Main',
-    description: 'Overview of templates, PDF extractions, and asset performance.',
+    description: 'Overview of templates, wedding events, and asset performance.',
   },
   templates: {
     id: 'templates',
@@ -31,18 +31,6 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
     label: 'Template Builder',
     section: 'Design Studio',
     description: 'Visual multi-page Kankotri design workspace.',
-  },
-  'pdf-import': {
-    id: 'pdf-import',
-    label: 'PDF Import',
-    section: 'Design Studio',
-    description: 'Upload a Kankotri PDF, extract elements, and reconstruct into an editable template.',
-  },
-  'extraction-history': {
-    id: 'extraction-history',
-    label: 'Extraction History',
-    section: 'Design Studio',
-    description: 'Recent PDF imports, OCR confidence audits, and reconstructed templates.',
   },
   assets: {
     id: 'assets',
@@ -84,7 +72,7 @@ export const ROUTE_META: Record<RouteId, RouteMeta> = {
     id: 'analytics',
     label: 'Analytics',
     section: 'Management',
-    description: 'Template adoption, PDF extraction success, and category usage trends.',
+    description: 'Template adoption, usage stats, and category performance trends.',
   },
   settings: {
     id: 'settings',

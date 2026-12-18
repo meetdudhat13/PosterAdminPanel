@@ -5,6 +5,7 @@ export const API_ROUTES = {
   HEALTH: '/health',
   STUDIO: '/studio',
   STUDIO_RESOURCE: '/studio/:resource',
+  TEMPLATES: '/templates',
   FONTS: '/fonts',
   FONT_BY_ID: '/fonts/:id',
   FONT_FILE: '/fonts/:id/file',

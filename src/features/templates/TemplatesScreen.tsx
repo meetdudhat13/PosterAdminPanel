@@ -3,7 +3,6 @@ import {
   Copy,
   Edit3,
   Eye,
-  FileUp,
   LayoutGrid,
   List,
   MoreVertical,
@@ -32,7 +31,6 @@ export const TemplatesScreen: React.FC<TemplatesScreenProps & ReturnType<typeof 
   onlyMine = false,
   templates,
   globalSearch,
-  navigate,
   setCreateModalOpen,
   openInBuilder,
   setPreviewTemplate,
@@ -138,22 +136,13 @@ export const TemplatesScreen: React.FC<TemplatesScreenProps & ReturnType<typeof 
             : 'Manage, create and publish Gujarati wedding invitation templates.'
         }
         actions={
-          <>
-            <Button
-              variant="secondary"
-              leftIcon={<FileUp className="w-4 h-4" />}
-              onClick={() => navigate('pdf-import')}
-            >
-              Import PDF
-            </Button>
-            <Button
-              variant="primary"
-              leftIcon={<Plus className="w-4 h-4" />}
-              onClick={() => setCreateModalOpen(true)}
-            >
-              Create New Template
-            </Button>
-          </>
+          <Button
+            variant="primary"
+            leftIcon={<Plus className="w-4 h-4" />}
+            onClick={() => setCreateModalOpen(true)}
+          >
+            Create New Template
+          </Button>
         }
       />
 
